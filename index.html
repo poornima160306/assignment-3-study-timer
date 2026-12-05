@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Timer</title>
+<style>
+body{margin:0;background:#eef4f2;color:#182e28;font:1rem system-ui}
+main{max-width:28rem;margin:12vh auto;padding:2rem;background:white;border:1px solid #bdcec7;border-radius:1rem}
+output{display:block;font-size:3rem;font-variant-numeric:tabular-nums;margin:1rem 0}
+button{padding:.65rem 1rem;border:1px solid #235444;border-radius:.4rem;background:#235444;color:white;font:inherit}
+button:disabled{opacity:.5}
+</style>
+<main>
+<h1>Study Timer</h1>
+<p>Focus for 25 minutes.</p>
+<output id="clock" aria-label="Time remaining">25:00</output>
+<button id="start">Start</button>
+<button id="reset">Reset</button>
+</main>
+<script>
+const clock = document.querySelector('#clock');
+const start = document.querySelector('#start');
+const reset = document.querySelector('#reset');
+let timer;
+function stop() {
+  clearInterval(timer);
+  start.disabled = false;
+}
+start.onclick = () => {
+  start.disabled = true;
+  const end = Date.now() + 25 * 60 * 1000;
+  timer = setInterval(() => {
+    const seconds = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    clock.value = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    if (seconds === 0) stop();
+  }, 250);
+};
+reset.onclick = () => {
+  stop();
+  clock.value = '25:00';
+};
+</script>
+</html>
